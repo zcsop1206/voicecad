@@ -45,3 +45,18 @@ Values: upright Y 38..40 (2.0 mm), 60 wide, Z 0..44; front face moved from Y 39.
 
 ![step 3](shots/step-3.png)
 
+**13:39:16 builder, done (dad8e6)**: Upright thickened to 2.0 mm (front face 4 moved from Y 39.2 to Y 38, back face kept at Y 40). Min wall now 2.0 mm, passes. Volume 14400 mm3.
+
+### Step 4: Base M3 through holes (hole + 2x pattern)  (13:39:31)
+Intent: Two M3 mounting holes through the base, 15 mm from each short edge, centred on the plate width.  
+Values: diameter 3.4 at (15, 20) and (45, 20), through 4 mm base along Z; volume 14327.37 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.0 mm (upright); hole-to-edge 13.3 mm | >= 1.2 mm | pass |
+| hole clearance | 2x M3 at 3.400 mm (r 1.700, body_topology) | M3 3.4 +/-0.05 mm | pass |
+| fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
+![step 4](shots/step-4.png)
+
