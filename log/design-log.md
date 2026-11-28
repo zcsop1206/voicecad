@@ -60,3 +60,16 @@ Values: diameter 3.4 at (15, 20) and (45, 20), through 4 mm base along Z; volume
 
 ![step 4](shots/step-4.png)
 
+### Step 5: Centre gusset (sketch + extrude join)  (13:39:53)
+Intent: Triangular rib in the middle between base and upright to stiffen the bend.  
+Values: legs 20 x 20 from inner corner (Y 38, Z 4), thickness 3, X 28.5..31.5; sketch dof 0; volume 14927.37 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.0 mm (upright); gusset 3.0 mm | >= 1.2 mm | pass |
+| hole clearance | 2x M3 at 3.400 mm | M3 3.4 +/-0.05 mm | pass |
+| fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
+![step 5](shots/step-5.png)
+
