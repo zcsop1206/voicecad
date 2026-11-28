@@ -84,3 +84,32 @@ Values: diameter 20 -> 10 mm (radius 5), height 10 mm, base at origin; volume 31
 | fits printer | 10 x 10 x 10 mm | 220 x 220 x 250 mm | pass |
 | solid | 1 closed body | 1 closed body | pass |
 
+**14:58:56 builder, done (d82b3c)**: Cylinder diameter is now 10 mm (radius 5 mm), height still 10 mm, centred at the origin on XY. Volume 785.4 mm3, bbox 10x10x10 mm, all checks pass. Logged as step 2.
+
+**14:58:59 document: Cylinder diameter**  
+> "Make the diameter of the cylinder 10 and document the new diameter."
+
+## Cylinder diameter update
+
+- New diameter: **10 mm**
+- Radius: 5 mm
+- Previous diameter: 20 mm
+- Height: 10 mm (unchanged)
+
+Builder verification: bounding box 10 × 10 × 10 mm; volume 785.4 mm³. All checks passed.
+
+**15:00:16 human, change request** (Separate new ESP32 part)  
+> "Import an ESP32 CAD model into another part."  
+Sent to builder as: Import an ESP32 CAD model into a separate new part/document, preserving the existing cylinder part unchanged. Use an available ESP32 development-board CAD model if no exact variant is specified; identify the imported variant and source. If no model is available or obtainable, report the blocker rather than making a placeholder.
+
+### Step 3: Import ESP32-WROOM-32 (new tab)  (15:01:08)
+Intent: Import an ESP32 CAD model into a separate part as asked by voice, leaving the cylinder part unchanged.  
+Values: ESP32-WROOM-32 module STEP from KiCad 9.0 3D library (RF_Module.3dshapes); bbox 18 x 25.5 x 3.1 mm, volume 993 mm3, 290 faces; opened in its own tab, Untitled cylinder tab unchanged
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | n/a (imported reference model) | >= 1.2 mm | pass |
+| hole clearance | n/a | ISO 273 medium | pass |
+| fits printer | 18 x 25.5 x 3.1 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
