@@ -28,3 +28,20 @@ Values: 60 wide x 40 tall above base x 0.8 thick, Y 39.2..40, Z 0..44 (joined in
 
 ![step 2](shots/step-2.png)
 
+**13:38:57 human, change request** (face 4 / upright wall, front face)  
+> "thicken this to two millimetres"  
+Sent to builder as: Thicken the upright wall from 0.8 mm to 2.0 mm, keeping its back face where it is.
+
+### Step 3: Upright thickened 0.8 -> 2.0 mm (human change dad8e6)  (13:39:15)
+Intent: Fix the failed min-wall check as the human asked, keeping the back face at Y 40.  
+Values: upright Y 38..40 (2.0 mm), 60 wide, Z 0..44; front face moved from Y 39.2 to Y 38; volume 14400 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.0 mm (upright) | >= 1.2 mm | pass |
+| hole clearance | no holes yet | ISO 273 medium | pass |
+| fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
+![step 3](shots/step-3.png)
+
