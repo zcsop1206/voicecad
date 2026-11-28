@@ -86,3 +86,16 @@ Values: radius 2.0 (body_topology), axis X at Y 36 / Z 6, both segments either s
 
 ![step 6](shots/step-6.png)
 
+### Step 7: Upright M3 through holes (hole + 2x pattern)  (13:40:19)
+Intent: Two M3 mounting holes through the upright, 15 mm from each side, 25 mm up.  
+Values: diameter 3.4 at X 15 and X 45, Z 25, through the 2 mm upright along Y; volume 14939.98 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.0 mm (upright) | >= 1.2 mm | pass |
+| hole clearance | 4x M3 at 3.400 mm (2 base, 2 upright) | M3 3.4 +/-0.05 mm | pass |
+| fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body, 17 faces | 1 closed body | pass |
+
+![step 7](shots/step-7.png)
+
