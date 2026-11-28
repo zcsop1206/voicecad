@@ -19,6 +19,7 @@ EVENTS = ROOT / "log" / "events.jsonl"
 VOICEOS_DB = Path(os.environ.get("APPDATA", "")) / "VoiceOS" / "voiceos.db"
 PORT = int(os.environ.get("VOICECAD_PANEL_PORT", "8765"))
 DEFAULT_PROJECT = os.environ.get("VOICECAD_DEFAULT_PROJECT", "L-bracket")
+FRESH_PROJECT = "General"
 IMG = re.compile(r"\s*\[img \d+\]\s*")
 
 
@@ -58,7 +59,11 @@ def start_fresh() -> str:
         src = log / name
         if src.exists():
             shutil.move(str(src), str(dest / name))
-    SINCE.write_text(str(time.time()))
+    now = time.time()
+    SINCE.write_text(str(now))
+    # Start in a neutral project; "new project: …" in VoiceOS switches it.
+    (log / "events.jsonl").write_text(json.dumps({"t": datetime.now().strftime("%H:%M:%S"), "ts": now,
+        "type": "project", "id": "fresh", "name": FRESH_PROJECT, "project": FRESH_PROJECT}) + "\n", encoding="utf-8")
     return str(dest.relative_to(ROOT))
 
 
@@ -95,6 +100,10 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, *a):
         pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")  # always serve the latest panel
+        super().end_headers()
 
     def do_GET(self):
         if self.path.split("?")[0] in ("/", "/index.html"):

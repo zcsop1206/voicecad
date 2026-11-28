@@ -14,7 +14,12 @@
   .crumb { color:var(--dim); font-size:14px; }
   .back { background:var(--card2); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
   .back:hover { border-color:var(--dim); }
-  .live { margin-left:auto; font-size:12.5px; color:var(--dim); }
+  .live { margin-left:auto; font-size:12.5px; color:var(--dim); white-space:nowrap; }
+  .back { white-space:nowrap; }
+  #fresh { margin-left:auto; } .live + #fresh { margin-left:0; }
+  @media (max-width: 520px) { .live { display:none; } }
+  .clear-big { margin-top:22px; background:transparent; color:var(--fail); border:1px solid rgba(248,81,73,.5); border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  .clear-big:hover { background:rgba(248,81,73,.1); }
   main { padding:18px 20px; max-width:980px; }
   .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
   .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; cursor:pointer; transition:border-color .1s; }
@@ -50,7 +55,7 @@
   <button class="back" id="back" hidden>← Back</button>
   <h1 id="home">voicecad</h1><span class="crumb" id="crumb"></span>
   <span class="live" id="live">connecting…</span>
-  <button class="back" id="fresh" title="Archive everything to log/runs/ and start an empty panel">Start fresh</button>
+  <button class="back" id="fresh" title="Archive everything to log/runs/ and start an empty panel">Clear all</button>
 </header>
 <main id="view"></main>
 <script>
@@ -99,7 +104,9 @@ function model() {
                       findings: t.reply, sources: [], spoken: t.user, fromChat: true });
   }
   research.sort((a, b) => a.ts - b.ts);
-  const names = [...new Set([def, ...projTimeline.map((x) => x.name), ...ev.map(proj)])].filter(Boolean);
+  // Only projects that have something in them (steps, changes, notes, conversation) are listed.
+  const used = [...ev.filter((e) => e.type !== "project" && e.type !== "delivered").map(proj), ...turns.map((t) => t.project)];
+  const names = [...new Set(used)].filter(Boolean);
   const current = projTimeline.length ? projTimeline[projTimeline.length - 1].name : def;
   return { ev, docs, research, turns, names, current, proj };
 }
@@ -126,7 +133,9 @@ function home(m) {
     <div class="tile prj" onclick="go('#/projects')"><div class="n">${m.names.length}</div><div class="l">Projects</div><div class="d">Current: <b>${esc(m.current)}</b>. Each project's full VoiceOS conversation.</div></div>
   </div>
   <h2>Waiting for the builder</h2>
-  ${pending.length ? pending.map((i) => `<div class="card"><div class="row"><span class="tag t-wait">APPLYING</span><b>${esc(i.instruction || i.action)}</b><span class="time">${fmt(i.ts)}</span></div>${i.spoken ? `<p class="quote">“${esc(i.spoken)}”</p>` : ""}</div>`).join("") : `<div class="empty">Nothing waiting.</div>`}`;
+  ${pending.length ? pending.map((i) => `<div class="card"><div class="row"><span class="tag t-wait">APPLYING</span><b>${esc(i.instruction || i.action)}</b><span class="time">${fmt(i.ts)}</span></div>${i.spoken ? `<p class="quote">“${esc(i.spoken)}”</p>` : ""}</div>`).join("") : `<div class="empty">Nothing waiting.</div>`}
+  <div><button class="clear-big" onclick="clearAll()">Clear all records</button></div>
+  <div class="small">Archives everything to log/runs/ and starts an empty panel.</div>`;
 }
 
 function projects(m) {
@@ -174,12 +183,13 @@ function go(h) { location.hash = h; }
 $("home").onclick = () => go("#/");
 $("back").onclick = () => { const h = location.hash; go(h.startsWith("#/project/") ? "#/projects" : "#/"); };
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
-$("fresh").onclick = async () => {
-  $("fresh").disabled = true; $("fresh").textContent = "Archiving…";
+async function clearAll() {
+  $("fresh").disabled = true; $("fresh").textContent = "Clearing…";
   try { await fetch("/api/reset", { method: "POST" }); } finally {
-    sig = ""; go("#/"); await tick(); $("fresh").textContent = "Start fresh"; $("fresh").disabled = false;
+    sig = ""; go("#/"); await tick(); $("fresh").textContent = "Clear all"; $("fresh").disabled = false;
   }
-};
+}
+$("fresh").onclick = clearAll;
 
 async function tick() {
   try {
