@@ -147,3 +147,20 @@ Values: Stadium slot 12 mm wide x 3 mm tall (R1.5 ends), centred X 0, Z 0..3 (fl
 | fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
 | solid | 3 closed bodies (Housing, Lid, ESP32) | closed bodies | pass |
 
+**15:02:41 builder, done (ba2480)**: Added rounded wire-exit slot through the front wall (F4:-y): 12 mm wide x 3 mm tall stadium (R1.5 ends), centred at X 0, Z 0..3 (level with the cavity floor), through the full 2 mm wall. Volume removed 68.1 mm3 (= 2 mm x slot area), so it goes all the way through into the cavity. 1.6 mm wall left above the slot, floor intact. ESP32 and lid unchanged; all checks pass.
+
+**15:03:12 human, change request** (face 5 / Underside bottom face of Housing F4:-z, not front wall)  
+> "You opened it on the wrong face. I want it on the underneath of the housing."  
+Sent to builder as: Correct the wire exit placement: remove/heal the previously added 12 x 3 mm rounded slot in the front negative-Y side wall, restoring that wall fully. Instead create the wire-exit opening through the underside/base of Housing, selected face F4:-z index 5 at z=-2 mm, cutting only the 2 mm floor into the cavity. Retain a 12 x 3 mm rounded slot footprint where practical, positioned near the ESP32 contact end to permit wires to route downward, preserving adequate edge material. Do not cut the ESP32 or lid. Verify restored front wall and through-bottom opening.
+
+### Step 6: Move wire slot to housing floor  (15:03:29)
+Intent: Human corrected the face: remove the front-wall slot and put the wire exit through the underside (F4:-z) instead.  
+Values: Front-wall slot features deleted (Housing back to 2313.8 mm3, wall whole). New stadium slot 12 mm (X) x 3 mm (Y), R1.5 ends, centred X 0, Y -8.5 (contact end, under the module's pad end), through the 2 mm floor Z -2..0. 2.25 mm from the floor edge to the outer front face, 5.5 mm each side. Housing volume -68.1 mm3.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 1.2 mm (lid lip); housing walls/floor 2 mm | >= 1.2 mm | pass |
+| hole clearance | no screw holes | ISO 273 medium | pass |
+| fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
+| solid | 3 closed bodies (Housing, Lid, ESP32) | closed bodies | pass |
+
