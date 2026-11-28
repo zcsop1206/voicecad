@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>voicecad · live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#14161a; --card:#1c1f25; --line:#2a2e36; --text:#e6e8eb; --dim:#8a919c;
+          --pass:#3fb950; --fail:#f85149; --wait:#d29922; --human:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
+  header { display:flex; align-items:baseline; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:18px; font-weight:600; }
+  header .state { font-size:13px; color:var(--dim); }
+  main { display:grid; grid-template-columns: 1fr; gap:14px; padding:14px 18px; }
+  h2 { margin:0 0 8px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px; }
+  .row { display:flex; gap:8px; align-items:baseline; }
+  .tag { font-size:11px; font-weight:700; padding:1px 7px; border-radius:10px; white-space:nowrap; }
+  .t-pass { background:rgba(63,185,80,.15); color:var(--pass); }
+  .t-fail { background:rgba(248,81,73,.15); color:var(--fail); }
+  .t-wait { background:rgba(210,153,34,.15); color:var(--wait); }
+  .t-human { background:rgba(88,166,255,.15); color:var(--human); }
+  .time { color:var(--dim); font-size:12px; margin-left:auto; font-variant-numeric:tabular-nums; }
+  .quote { color:var(--human); font-style:italic; margin:4px 0 0; }
+  .small { color:var(--dim); font-size:12.5px; margin-top:3px; }
+  table { border-collapse:collapse; margin-top:6px; width:100%; font-size:12.5px; }
+  td { padding:2px 6px 2px 0; border-top:1px solid var(--line); }
+  td.r { text-align:right; font-variant-numeric:tabular-nums; }
+  img { max-width:100%; border-radius:6px; margin-top:8px; display:block; }
+  .empty { color:var(--dim); font-style:italic; }
+</style>
+</head>
+<body>
+<header><h1>voicecad</h1><span class="state" id="state">connecting…</span></header>
+<main>
+  <section><h2>Waiting for the builder</h2><div id="queue"></div></section>
+  <section><h2>Design log (newest first)</h2><div id="log"></div></section>
+</main>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const target = (e) => [e.target_face != null ? `face ${e.target_face}` : "", e.target_desc || ""].filter(Boolean).join(" · ");
+let lastText = "";
+
+async function tick() {
+  let text;
+  try {
+    const r = await fetch("../log/events.jsonl?ts=" + Date.now(), { cache: "no-store" });
+    text = r.ok ? await r.text() : "";
+  } catch { document.getElementById("state").textContent = "log not reachable"; return; }
+  if (text === lastText) return;
+  lastText = text;
+  const events = text.split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+
+  const items = {}; let paused = false; const delivered = new Set(); const resolved = {};
+  for (const e of events) {
+    if (["suggest","comment","control"].includes(e.type)) items[e.id] = e;
+    if (e.type === "control") paused = e.action === "pause" ? true : (["resume","stop"].includes(e.action) ? false : paused);
+    if (e.type === "delivered") (e.ids || []).forEach((i) => delivered.add(i));
+    if (e.type === "resolved") resolved[e.id] = e;
+  }
+  const steps = events.filter((e) => e.type === "step");
+  const last = steps[steps.length - 1];
+  const failing = last && (last.checks || []).some((c) => !c.pass);
+  document.getElementById("state").textContent =
+    (paused ? "paused" : failing ? "stopped on a failed check, waiting for you" : last ? `step ${last.step} done` : "waiting to start");
+
+  const pending = Object.values(items).filter((i) => !resolved[i.id] && i.type !== "comment");
+  document.getElementById("queue").innerHTML = pending.length ? pending.map((i) => `
+    <div class="card"><div class="row"><span class="tag t-wait">${delivered.has(i.id) ? "BUILDER HAS IT" : "QUEUED"}</span>
+      <b>${esc(i.instruction || i.action)}</b><span class="time">${esc(i.t)}</span></div>
+      ${i.spoken ? `<p class="quote">“${esc(i.spoken)}”</p>` : ""}
+      ${target(i) ? `<div class="small">${esc(target(i))}</div>` : ""}</div>`).join("")
+    : `<div class="empty">Nothing waiting.</div>`;
+
+  const cards = [];
+  for (const e of events) {
+    if (e.type === "step") {
+      const fails = (e.checks || []).filter((c) => !c.pass);
+      cards.push(`<div class="card"><div class="row"><span class="tag ${fails.length ? "t-fail" : "t-pass"}">${fails.length ? "CHECK FAILED" : "PASS"}</span>
+        <b>Step ${esc(e.step)}: ${esc(e.feature)}</b><span class="time">${esc(e.t)}</span></div>
+        <div class="small">${esc(e.intent)}</div><div class="small">${esc(e.values)}</div>
+        ${(e.checks || []).length ? `<table>${e.checks.map((c) => `<tr><td>${c.pass ? "✓" : "✗"} ${esc(c.name)}</td><td class="r">${esc(c.value)}</td><td class="r">limit ${esc(c.limit)}</td></tr>`).join("")}</table>` : ""}
+        ${e.screenshot ? `<img src="../${esc(e.screenshot.replace(/\\\\/g, "/"))}" alt="step ${esc(e.step)}">` : ""}</div>`);
+    } else if (e.type === "suggest" || e.type === "comment") {
+      cards.push(`<div class="card"><div class="row"><span class="tag t-human">YOU</span><b>${esc(e.instruction || e.text)}</b><span class="time">${esc(e.t)}</span></div>
+        ${e.spoken ? `<p class="quote">“${esc(e.spoken)}”</p>` : ""}${target(e) ? `<div class="small">${esc(target(e))}</div>` : ""}</div>`);
+    } else if (e.type === "control") {
+      cards.push(`<div class="card"><div class="row"><span class="tag t-human">YOU</span><b>${esc(e.action)}</b><span class="time">${esc(e.t)}</span></div></div>`);
+    } else if (e.type === "resolved" && !/^stale/.test(e.outcome || "")) {
+      cards.push(`<div class="card"><div class="row"><span class="tag t-pass">BUILDER</span><span>${esc(e.outcome)}</span><span class="time">${esc(e.t)}</span></div></div>`);
+    }
+  }
+  document.getElementById("log").innerHTML = cards.length ? cards.reverse().join("") : `<div class="empty">No steps yet.</div>`;
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

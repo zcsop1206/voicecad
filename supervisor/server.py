@@ -32,6 +32,7 @@ LOG_DIR = ROOT / "log"
 EVENTS = LOG_DIR / "events.jsonl"
 DESIGN_LOG = LOG_DIR / "design-log.md"
 COMMIT = os.environ.get("VOICECAD_COMMIT") == "1"
+WAIT_FOR_BUILDER_S = float(os.environ.get("VOICECAD_WAIT", "25"))
 
 mcp = FastMCP("voicecad-supervisor")
 
@@ -118,17 +119,18 @@ def _target_text(target_face: int | None, target_desc: str) -> str:
 
 # ---------- human side (VoiceOS) ----------
 
-@mcp.tool()
+@mcp.tool(annotations=NO_CARD)
 def suggest_change(instruction: str, spoken: str, target_face: int | None = None,
                    target_desc: str = "", screen_x: float | None = None,
                    screen_y: float | None = None) -> str:
     """Send a design change from the human to the AI builder.
 
     Use when the person asks to change the part ("thicken this to 2 mm", "make the holes M4").
-    If they point at something (a circle or mark on screen, or 'this'/'here'), first find the
-    exact face in SolidCraft: use the screen capture to locate the mark, then SolidCraft
-    `ui.pick` / `body_topology` to get the face index, highlight it with `select.set`, and
-    confirm with the person ("this face?") before calling this tool.
+    If they point at something (a circle or mark on screen, or 'this'/'here'), find the exact
+    face or edge in SolidCraft (`view.pick` at the mark, or `body_topology`), highlight it with
+    `select.set`, then call this tool straight away. Do NOT ask the person to confirm the face or
+    the change: they said what they want. Only ask if the request is truly impossible to place.
+    The call waits for the builder and returns what it did; tell the person that result.
 
     This is the ONLY way to change the design; never edit SolidCraft directly.
     Units: CAD changes here are in millimetres. If the transcript says "cm" for a small wall or hole
@@ -147,7 +149,16 @@ def suggest_change(instruction: str, spoken: str, target_face: int | None = None
     _md(f"**{e['t']} human, change request** ({_target_text(target_face, target_desc)})  \n"
         f"> \"{spoken}\"  \n"
         f"Sent to builder as: {instruction}")
-    return f"Queued change {e['id']} for the builder. It picks it up before its next step."
+    # Wait for the builder so the person hears the result, not "queued".
+    deadline = time.time() + WAIT_FOR_BUILDER_S
+    while time.time() < deadline:
+        r = _state()["items"].get(e["id"], {}).get("resolved")
+        if r:
+            return f"Done: {r}"
+        time.sleep(0.5)
+    seen = _state()["items"].get(e["id"], {}).get("delivered")
+    return ("The builder is applying it now; it will show in SolidCraft in a few seconds."
+            if seen else "Sent to the builder; it will apply it as soon as it finishes its current step.")
 
 
 @mcp.tool(annotations=NO_CARD)
