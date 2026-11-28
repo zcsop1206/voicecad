@@ -73,3 +73,16 @@ Values: legs 20 x 20 from inner corner (Y 38, Z 4), thickness 3, X 28.5..31.5; s
 
 ![step 5](shots/step-5.png)
 
+### Step 6: Inner fillet R2 on base-upright edge  (13:40:06)
+Intent: Round the inner bend to cut stress concentration at the joint.  
+Values: radius 2.0 (body_topology), axis X at Y 36 / Z 6, both segments either side of the gusset (57 mm total); volume 14976.30 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.0 mm (upright) | >= 1.2 mm | pass |
+| hole clearance | 2x M3 at 3.400 mm | M3 3.4 +/-0.05 mm | pass |
+| fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
+![step 6](shots/step-6.png)
+
