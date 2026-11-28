@@ -109,3 +109,22 @@ Values: Housing body: outer 90 x 107.5 x 27.5 (Z-6.5..21), 2.5 walls/base, R5 ve
 
 ![step 3](shots/step-3.png)
 
+**15:33:42 builder, done (f4467e)**: Built bodies 'Housing' and 'Lid' (separate, assembled in place, internals preserved). Achieved: 90 x 107.5 x 30 mm overall (housing 27.5 tall, lid 2.5 plate + 3 mm locating lip). Inspected: large gray part = Adafruit 3351 enclosed 3W 4ohm speaker; its sound openings are on its flange (-Z) face, so it was moved down 4 mm to sit on the floor over a 6x6 D2 grille, with 4 D3.4 holes at its measured flange holes. Feather USB cutout 12x5.5 aligned to the measured connector (wall is 1.3 mm from the plug face). M3 lid screws into 4 D7 corner bosses (D2.5 pilots). Provisional / unverified: proto board rests on 4 D5 posts at (+-37,+-22), NOT aligned to its real mounting holes (not measured) and not screwed; ESP32/amp are held only by headers (no standoffs, so nothing drilled through electronics); button tops sit about 13.4 mm under the lid's D10 access holes, so they need extended caps or plungers; no interference check run; amp speaker terminal and wiring not modeled; 3W speaker airflow and back volume not analysed. Not production ready.
+
+**15:34:14 human, change request** (Housing and Lid bodies of current Speaker enclosure)  
+> "Make it transparent right now, and make the height a little bit shorter."  
+Sent to builder as: In the current Speaker assembly, make both named Housing and Lid bodies semi-transparent (approximately 30% opacity) so internal electronics remain visible; leave electronics opaque. Reduce enclosure overall height modestly, targeting about 10% shorter if actual component clearances permit. Inspect current dimensions and internal envelopes first; preserve footprint, wall/base/lid thicknesses, fastening and locating features, connector/button alignment and safe internal clearances. Adjust enclosure-related features and lid position coherently, without scaling electronics or cutting into them. If 10% is not feasible, use the largest smaller safe reduction and report why. Report actual old/new height and applied opacity, and any unresolved interferences. User refers to whole enclosure, not a particular marked face.
+
+### Step 4: Enclosure 30% opacity, height 30 -> 27 mm  (15:35:34)
+Intent: Show the electronics through the enclosure and make it 10% shorter while keeping the measured internal clearances.  
+Values: Housing + Lid opacity 0.3 (#b8c4d0), electronics untouched. Overall Z -5..22 = 27 mm (was -6.5..23.5 = 30). Floor raised 1.5 (top Z-2.5, posts 2.4 tall, 0.97 mm under proto pin tails); lid lowered 1.5 (underside Z19.5, 0.56 mm over Feather JST top Z18.94). Speaker moved up 1.5 to stay seated on the floor over the grille. Lip shortened 3 -> 2 mm (Z17.5..19.5) to clear the USB connector top Z16.91; USB cutout now Z12.9..17.4. Walls/base/lid 2.5, bosses, pilots, M3 holes, grille and button holes kept at the same XY.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.5 walls/base/lid, lip 1.2 | >= 1.2 | pass |
+| hole clearance | M3 through holes 3.4 | M3 3.4 | pass |
+| fits printer | 90 x 107.5 x 27 assembled | 220x220x250 | pass |
+| solid | Housing 1 closed body 47496 mm3; Lid 1 closed body 23877 mm3 | one closed body each | pass |
+
+![step 4](shots/step-4.png)
+
