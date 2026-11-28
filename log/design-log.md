@@ -67,3 +67,20 @@ Values: diameter 20 mm (default, not specified), height 10 mm, axis Z, base at o
 | fits printer | 20 x 20 x 10 mm | 220 x 220 x 250 mm | pass |
 | solid | 1 closed body | 1 closed body | pass |
 
+**14:58:13 builder, done (4eab0a)**: Created cylinder in Untitled: diameter 20 mm (default, since none was given), height 10 mm, on XY plane centred at origin (Z 0..10). Volume 3141.6 mm3, all checks pass. Say a different diameter if wanted.
+
+**14:58:45 human, change request** (face 0 / Cylinder cylindrical side face)  
+> "Make the diameter of the cylinder 10 and document the new diameter."  
+Sent to builder as: Change the existing Cylinder diameter from 20 mm to 10 mm (radius 5 mm), preserving its 10 mm height and location.
+
+### Step 2: Cylinder diameter change  (14:58:55)
+Intent: Set cylinder diameter to 10 mm as asked by voice, keeping height and location.  
+Values: diameter 20 -> 10 mm (radius 5), height 10 mm, base at origin; volume 3141.6 -> 785.4 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 10 mm | >= 1.2 mm | pass |
+| hole clearance | no holes | ISO 273 medium | pass |
+| fits printer | 10 x 10 x 10 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
