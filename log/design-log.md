@@ -35,3 +35,35 @@ Values: fillet R2 mm on edge at (30, 19.2, 44), length 60 mm; volume 59520 -> 59
 | fits printer | 60 x 40 x 44 mm | 220 x 220 x 250 mm | pass |
 | solid | 1 closed body | 1 closed body | pass |
 
+**14:36:21 builder, done (776e2c)**: Applied: 2 mm fillet on upright top-front edge (F2:+z|F2:-y, midpoint 30,19.2,44). Volume 59468.5 mm3, bbox unchanged 60x40x44, all checks pass.
+
+**14:38:32 human, note** (Upright wall’s long top-front edge)  
+> "Document my most recent change."
+
+**14:38:36 builder, done (d8ff5e)**: Most recent change: feature 3 "Upright top-front fillet", radius 2 mm, on the upright's top-front edge (F2:+z|F2:-y, 60 mm long, midpoint 30,19.2,44). Volume 59520 -> 59468.5 mm3, bbox still 60x40x44 mm, one closed body. Checks pass: min wall 4 mm, no holes, fits printer. Logged as step 4. Design not saved yet.
+
+**14:40:19 human, note** (Upright and upright top-front fillet)  
+> "Can you document the most recent last two changes?"
+
+**14:40:23 builder, done (7bd088)**: Last two changes: (1) Feature 2 "Upright" box: X 0..60, Y 19.2..40 (thickness 20.8 mm, after earlier voice edits), Z 4..44 (height 40 mm), sitting on the back edge of the base. (2) Feature 3 "Upright top-front fillet": R2 mm on the upright's 60 mm top-front edge, midpoint (30, 19.2, 44). Volume now 59468.5 mm3, bbox 60x40x44 mm, one closed body, all checks pass. Not saved yet.
+
+**14:41:23 human, note** (Research note: fan blade-root fit tolerance)  
+> "Can you document just one of the tolerances?"
+
+**14:41:25 builder, done (077153)**: Noted as reference only (fan blade-root fit tolerance, no verified numerical limit). No change to the L-bracket.
+
+**14:58:00 human, change request** (Horizontal origin sketch plane, lower/right patch in the origin triad, apparently XY)  
+> "Make a cylinder that is 10 millimeters tall on this sketch plane."  
+Sent to builder as: In the active new Untitled part, create a cylinder 10 mm tall normal to the indicated horizontal origin sketch plane (appears to be XY), centered at the origin. User points to the lower/right horizontal origin-plane patch around window pixel (688,391); view.pick there returned null because the design is empty and only origin planes are visible. Diameter was not specified: use a sensible default and report the diameter used.
+
+### Step 1: Cylinder (new Untitled part)  (14:58:12)
+Intent: Cylinder 10 mm tall on the XY origin plane, centred at the origin, as asked by voice.  
+Values: diameter 20 mm (default, not specified), height 10 mm, axis Z, base at origin; volume 3141.6 mm3
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 10 mm | >= 1.2 mm | pass |
+| hole clearance | no holes | ISO 273 medium | pass |
+| fits printer | 20 x 20 x 10 mm | 220 x 220 x 250 mm | pass |
+| solid | 1 closed body | 1 closed body | pass |
+
