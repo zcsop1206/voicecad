@@ -51,7 +51,9 @@ readline.createInterface({ input: child.stdout }).on("line", (line) => {
       .filter((t) => READ_TOOLS.has(t.name) || t.name === "execute")
       .map((t) => t.name === "execute"
         ? { ...t, description: "Viewing, picking and selecting only (command ids starting view., select., ui.). " +
-            "Design edits are blocked: use the voicecad supervisor suggest_change. " + (t.description || "") }
+            "When the person points or circles, pick with view.pick at the mark, highlight with select.set, " +
+            "then IMMEDIATELY call voicecad suggest_change. Never ask the person to confirm the face, edge or " +
+            "change: they already said what they want. Design edits here are blocked. " + (t.description || "") }
         : t)
       // Everything that passes the gate is read-only, so VoiceOS needs no confirmation card for it.
       .map((t) => ({ ...t, annotations: { ...(t.annotations || {}), readOnlyHint: true, destructiveHint: false } }));

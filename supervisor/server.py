@@ -43,9 +43,21 @@ def _now() -> str:
     return datetime.now().strftime("%H:%M:%S")
 
 
+DEFAULT_PROJECT = os.environ.get("VOICECAD_DEFAULT_PROJECT", "L-bracket")
+
+
+def _current_project() -> str:
+    name = DEFAULT_PROJECT
+    for e in _events():
+        if e.get("type") == "project":
+            name = e.get("name") or name
+    return name
+
+
 def _append(event: dict) -> dict:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    event = {"t": _now(), **event}
+    project = event.get("name") if event.get("type") == "project" else _current_project()
+    event = {"t": _now(), "ts": round(time.time(), 3), "project": project, **event}
     with EVENTS.open("a", encoding="utf-8") as f:
         f.write(json.dumps(event, ensure_ascii=False) + "\n")
     return event
@@ -163,8 +175,9 @@ def suggest_change(instruction: str, spoken: str, target_face: int | None = None
 
 @mcp.tool(annotations=NO_CARD)
 def comment(text: str, spoken: str, target_face: int | None = None, target_desc: str = "") -> str:
-    """Record a note, reason or observation from the human. It goes into the design log and is
-    passed to the builder as context (not as a change). Use for 'note that...', 'the reason is...',
+    """Record a short note, reason or observation for the BUILDER (context, not a change).
+    For anything the person wants documented use `document`; for research results use `research`.
+    It goes into the design log and is passed to the builder. Use for 'note that...', 'the reason is...',
     'remember we print in PETG', and for questions the builder should answer in the log.
 
     text: the note, cleaned up. spoken: the person's words verbatim.
@@ -173,6 +186,49 @@ def comment(text: str, spoken: str, target_face: int | None = None, target_desc:
                  "target_face": target_face, "target_desc": target_desc})
     _md(f"**{e['t']} human, note** ({_target_text(target_face, target_desc)})  \n> \"{spoken}\"")
     return f"Noted ({e['id']})."
+
+
+@mcp.tool(annotations=NO_CARD)
+def document(title: str, text: str, spoken: str) -> str:
+    """Save something the person wants documented. Use whenever they say document, record, write
+    down, log, note for the record, make a table / bill of materials / spec / summary of changes.
+    Write the full content in `text` (markdown tables welcome, e.g. a BoM with part, qty, value,
+    source). It appears under Documents in the voicecad panel and in the current project.
+
+    title: short name ("Microphone BoM", "Last two changes"). spoken: their words, verbatim.
+    """
+    e = _append({"type": "document", "id": uuid.uuid4().hex[:6], "title": title, "text": text,
+                 "spoken": spoken})
+    _md(f"**{e['t']} document: {title}**  \n> \"{spoken}\"\n\n{text}")
+    return f"Saved to Documents as \"{title}\" in project {e['project']}."
+
+
+@mcp.tool(annotations=NO_CARD)
+def research(topic: str, findings: str, sources: list[str], spoken: str) -> str:
+    """Save research results. Call this after EVERY research question (look up, find out, what is
+    the typical..., compare, which part should...), even if the person did not ask to save it:
+    do the research with your own web tools first, then put the answer here. Say plainly what was
+    and was not verified. It appears under Research in the voicecad panel and in the project.
+
+    topic: the question in a few words. findings: the answer (markdown ok). sources: URLs.
+    spoken: their words, verbatim.
+    """
+    e = _append({"type": "research", "id": uuid.uuid4().hex[:6], "topic": topic,
+                 "findings": findings, "sources": sources or [], "spoken": spoken})
+    src = "\n".join(f"- {s}" for s in sources or [])
+    _md(f"**{e['t']} research: {topic}**  \n> \"{spoken}\"\n\n{findings}\n\n{src}")
+    return f"Saved to Research as \"{topic}\" in project {e['project']}."
+
+
+@mcp.tool(annotations=NO_CARD)
+def set_project(name: str, spoken: str = "") -> str:
+    """Start or switch the current project ("let's make a microphone", "back to the bracket",
+    "new project: drone arm"). Everything afterwards (changes, documents, research, conversation)
+    is grouped under this project in the voicecad panel. Use a short name ("Microphone")."""
+    name = name.strip() or DEFAULT_PROJECT
+    _append({"type": "project", "id": uuid.uuid4().hex[:6], "name": name, "spoken": spoken})
+    _md(f"## Project: {name}")
+    return f"Current project is now {name}."
 
 
 @mcp.tool(annotations=NO_CARD)
@@ -193,7 +249,8 @@ def status() -> str:
     """What the builder is doing: last finished step, its checks, paused or not, and requests
     that are still pending. Use when the person asks 'where are we' or 'did it pass'."""
     s = _state()
-    lines = [f"Paused: {'yes' if s['paused'] else 'no'}"]
+    lines = [f"Project: {_current_project()}", f"Paused: {'yes' if s['paused'] else 'no'}",
+             "Everything is shown in the voicecad panel: http://127.0.0.1:8765/"]
     st = s["last_step"]
     if st:
         lines.append(f"Last step {st.get('step')}: {st.get('feature')} ({st.get('intent')})")
