@@ -125,6 +125,10 @@ def suggest_change(instruction: str, spoken: str, target_face: int | None = None
     `ui.pick` / `body_topology` to get the face index, highlight it with `select.set`, and
     confirm with the person ("this face?") before calling this tool.
 
+    This is the ONLY way to change the design; never edit SolidCraft directly.
+    Units: CAD changes here are in millimetres. If the transcript says "cm" for a small wall or hole
+    change, it was almost certainly "mm": say the value back in mm when you confirm.
+
     instruction: the change in plain engineering terms, with units.
     spoken: the person's words, verbatim, for the design log.
     target_face: SolidCraft face index the change applies to, if any.
