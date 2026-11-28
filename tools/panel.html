@@ -90,6 +90,14 @@ function model() {
   const research = ev.filter((e) => e.type === "research" || (e.type === "comment" && /^research note/i.test(e.text || "")))
     .map((e) => ({ ...e, project: proj(e), topic: e.topic || e.target_desc || "Research", findings: e.findings || e.text, sources: e.sources || [] }));
   const turns = data.turns.map((t) => ({ ...t, project: projectAt(t.ts) }));
+  // Research VoiceOS answered in chat (e.g. background research) also belongs under Research.
+  const saved = new Set(research.map((r) => Math.round(r.ts / 60)));
+  for (const t of turns) {
+    if (/\bresearch|look up|find out\b/i.test(t.user) && t.reply && t.reply.length > 120 && !saved.has(Math.round(t.ts / 60)))
+      research.push({ ts: t.ts, project: t.project, topic: t.user.replace(/^(can you|could you|please)\s+/i, "").slice(0, 90),
+                      findings: t.reply, sources: [], spoken: t.user, fromChat: true });
+  }
+  research.sort((a, b) => a.ts - b.ts);
   const names = [...new Set([def, ...projTimeline.map((x) => x.name), ...ev.map(proj)])].filter(Boolean);
   const current = projTimeline.length ? projTimeline[projTimeline.length - 1].name : def;
   return { ev, docs, research, turns, names, current, proj };
