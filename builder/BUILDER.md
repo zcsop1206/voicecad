@@ -31,15 +31,19 @@ Move at a pace a viewer can follow. Keep chat output to one line per step.
 
 ## Part spec: printed L-bracket
 
-Units mm. Material PETG.
+Units mm. Material PETG. All coordinates are absolute.
 
-1. Base plate 60 x 40, thickness 4, on the XY plane.
-2. Upright plate 60 wide x 40 tall, standing on the back long edge of the base, thickness **0.8**.
-   (Take this value as given. It is the planted mistake the checks should catch.)
-3. Two M3 through holes in the base, 3.4 diameter, 15 mm from each short edge, centred on the plate width.
-4. One triangular gusset in the middle between base and upright, legs 20 x 20, thickness 3.
+1. Base plate X 0..60, Y 0..40, Z 0..4.
+2. Upright plate X 0..60, Y 39.2..40 (thickness **0.8**), Z 4..44, on the back edge of the base.
+   (Take 0.8 as given. It is the planted mistake the checks should catch.)
+3. Two M3 through holes in the base, 3.4 diameter, at (15, 20) and (45, 20).
+4. One triangular gusset centred at X 30, thickness 3, legs 20 along the base and 20 up the upright,
+   from the inner corner.
 5. 2 mm fillet on the inner base-upright edge.
-6. Two M3 through holes in the upright, 3.4 diameter, 15 mm from each side, 25 mm up.
+6. Two M3 through holes through the upright, 3.4 diameter, at X 15 and X 45, Z 29.
 
 When all steps are done and checks pass, export STEP to `design/bracket.step`, save the design as JSON
 to `design/bracket.json`, and log a final step summarising the part.
+
+**Then keep listening**: call `next_instructions(wait_seconds=120)` again and again, applying any
+change that arrives, until a `stop` control arrives. Never end your turn while waiting.

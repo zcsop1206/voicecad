@@ -1,6 +1,8 @@
 # AGENTS.md: how agents and people coordinate on voicecad
 
-Deadline: **video submitted by 16:00 today**. Every agent working on this repo (Claude Code, Codex,
+Deadline: **recording starts by 15:30, video submitted by 16:00 today**. Demo machine: Adit's laptop
+(SolidCraft + builder already work there), so the VoiceOS setup found on any other laptop must be
+written down step by step on #1 / #2 so it can be repeated there. Every agent working on this repo (Claude Code, Codex,
 Devin, Cursor, anything) follows this file. Read it, then run the board.
 
 ## 1. Sync first
@@ -49,8 +51,9 @@ First line is a tag, then the ticket, then who you are (`person/agent`). Keep it
 | Time | Checkpoint |
 |---|---|
 | 13:50 | A1, B1 done |
-| 14:30 | A2, A3, B2 done; decide circle path vs selection fallback on #9 |
-| 14:45 | B3 change loop works end to end |
-| 15:00–15:15 | Rehearsal (B4) |
-| 15:15–15:55 | Record, cut, voiceover (A4) |
+| 14:20 | A2, A3 done; decide circle path vs selection fallback on #9 |
+| 14:40 | VoiceOS set up on the demo laptop; B3 change loop works end to end |
+| 14:40–15:20 | Rehearsals (B4), fix what breaks |
+| 15:30 | **Recording starts** (A4) |
+| 15:30–15:55 | Record, cut, voiceover |
 | 16:00 | Submitted |
