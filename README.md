@@ -41,6 +41,22 @@ VoiceOS (voice + on-screen marks) ──► supervisor MCP ◄── builder age
    - `python <path-to-repo>\supervisor\server.py`
    - `%LOCALAPPDATA%\Programs\SolidCraft\solidcraft-cli.exe mcp` (use the full expanded path)
 
+## Run locally (macOS)
+
+VoiceOS does not listen on a port. The running app (`/Applications/VoiceOS.app`) starts this supervisor over stdio, and its PATH is only `/usr/bin:/bin`, so a bare `python` will not see Homebrew.
+
+```
+python3 -m venv .venv && .venv/bin/pip install "mcp>=1.10"
+```
+
+In VoiceOS: Settings → Integrations → Custom Integrations → Add. Name it `voicecad`. Launch command (absolute path):
+
+```
+/bin/sh <path-to-repo>/tools/voiceos.sh
+```
+
+That process is the supervisor (`suggest_change`, `comment`, `control`, `status`). SolidCraft is still the Windows builder path above.
+
 ## Honest notes
 
 - The 0.8 mm upright wall in the spec is a planted mistake so the demo has a real catch to show.
