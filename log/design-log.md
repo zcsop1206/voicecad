@@ -113,3 +113,20 @@ Values: ESP32-WROOM-32 module STEP from KiCad 9.0 3D library (RF_Module.3dshapes
 | fits printer | 18 x 25.5 x 3.1 mm | 220 x 220 x 250 mm | pass |
 | solid | 1 closed body | 1 closed body | pass |
 
+**15:01:10 builder, done (f6b74d)**: Imported ESP32-WROOM-32 module (the bare module, not a full dev board) from KiCad 9.0's bundled 3D library (RF_Module.3dshapes/ESP32-WROOM-32.step) into a new tab "ESP32-WROOM-32". One closed body, 18 x 25.5 x 3.1 mm, volume 993 mm3. The Untitled cylinder tab and the L-bracket tab are unchanged. A full DevKit board model isn't available locally.
+
+**15:01:28 human, change request** (Entire imported ESP32-WROOM-32 module, enclosure surrounding it with removable top lid)  
+> "Make a box housing around this with a removable lid on top that stores the ESP32."  
+Sent to builder as: Create a box enclosure around the currently imported ESP32-WROOM-32 module, with a separate removable top lid. Measure the imported module geometry to size the housing, provide practical assembly clearance and printable wall thickness, and retain the ESP32 model unchanged inside as a fit reference. Use a simple removable friction-fit lid and internal support that avoids damaging the module or shorting its contacts. Keep enclosure material clear of the antenna region as practical. Verify fit/interference and report final enclosure dimensions, clearances, wall thickness, and lid retention. Preserve the existing unrelated cylinder and L-bracket.
+
+### Step 4: ESP32 housing + friction-fit lid  (15:02:01)
+Intent: Box enclosure around the imported ESP32-WROOM-32 with a removable friction-fit top lid, as asked by voice.  
+Values: Housing outer 23 x 30.5 x 6.6 mm (Z -2..4.6), walls 2 mm, floor 2 mm, cavity 19 x 26.5 x 4.6 mm (0.5 mm clearance each side, 1.5 mm above module). Lid 2 mm plate (outer 23 x 30.5, Z 4.6..6.6) + 1.0 mm deep, 1.2 mm thick lip with 0.1 mm/side friction fit, 0.5 mm above module top. Overall 23 x 30.5 x 8.6 mm. Module rests on insulating PETG floor; ESP32 body unchanged.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 1.2 mm (lid lip); housing walls/floor 2 mm | >= 1.2 mm | pass |
+| hole clearance | no holes | ISO 273 medium | pass |
+| fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
+| solid | Housing, Lid, ESP32: 3 closed bodies, interference count 0 | closed bodies, no overlap | pass |
+
