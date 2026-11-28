@@ -29,16 +29,17 @@ VoiceOS (voice + on-screen marks) ──► supervisor MCP ◄── builder age
 
 ## Setup (Windows)
 
-1. Install [SolidCraft v0.51.2](https://github.com/tangency-labs/solidcraft/releases/tag/v0.51.2).
-   Start it with `solidcraft --control 7878` and turn on
-   *Preferences → Assistant → Agents through MCP → Let AI agents connect*.
+1. Install [SolidCraft v0.51.2](https://github.com/tangency-labs/solidcraft/releases/tag/v0.51.2)
+   (the x64 .msi installs per user to `%LOCALAPPDATA%\Programs\SolidCraft`). Start the app.
+   `solidcraft-cli mcp` finds the running window by itself, so agents edit the document you are watching.
 2. `pip install "mcp>=1.10"` (the server supports mcp 1.x and 2.x).
-3. Builder: from this folder run
-   `claude "Read builder/BUILDER.md and build the part."`
-   (`.mcp.json` registers both servers; `.claude/settings.json` allows their tools.)
+3. Builder: the SolidCraft installer registers a `solidcraft` MCP server for Claude Code; if it didn't,
+   `claude mcp add solidcraft -- "%LOCALAPPDATA%\Programs\SolidCraft\solidcraft-cli.exe" mcp`.
+   From this folder run `claude "Read builder/BUILDER.md and build the part."` and approve the
+   `supervisor` server when asked (`.mcp.json` registers it).
 4. VoiceOS: in Studio add two custom MCP servers by launch command:
    - `python <path-to-repo>\supervisor\server.py`
-   - `"C:\Program Files\SolidCraft\solidcraft-cli.exe" mcp --connect 127.0.0.1:7878`
+   - `%LOCALAPPDATA%\Programs\SolidCraft\solidcraft-cli.exe mcp` (use the full expanded path)
 
 ## Honest notes
 
