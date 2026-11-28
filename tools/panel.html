@@ -29,6 +29,7 @@
   td.r { text-align:right; font-variant-numeric:tabular-nums; }
   img { max-width:100%; border-radius:6px; margin-top:8px; display:block; }
   .empty { color:var(--dim); font-style:italic; }
+  .body { white-space:pre-wrap; font-family:ui-monospace, Consolas, monospace; font-size:12.5px; margin-top:6px; overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -83,12 +84,16 @@ async function tick() {
         ${(e.checks || []).length ? `<table>${e.checks.map((c) => `<tr><td>${c.pass ? "✓" : "✗"} ${esc(c.name)}</td><td class="r">${esc(c.value)}</td><td class="r">limit ${esc(c.limit)}</td></tr>`).join("")}</table>` : ""}
         ${e.screenshot ? `<img src="../${esc(e.screenshot.replace(/\\\\/g, "/"))}" alt="step ${esc(e.step)}">` : ""}</div>`);
     } else if (e.type === "suggest" || e.type === "comment") {
-      cards.push(`<div class="card"><div class="row"><span class="tag t-human">YOU</span><b>${esc(e.instruction || e.text)}</b><span class="time">${esc(e.t)}</span></div>
+      const body = e.instruction || e.text || "";
+      const long = body.includes("
+") || body.length > 220;
+      cards.push(`<div class="card"><div class="row"><span class="tag t-human">${e.type === "comment" ? "NOTE" : "YOU"}</span><b>${long ? esc(body.split("
+")[0].slice(0, 120)) : esc(body)}</b><span class="time">${esc(e.t)}</span></div>${long ? `<div class="body">${esc(body)}</div>` : ""}
         ${e.spoken ? `<p class="quote">“${esc(e.spoken)}”</p>` : ""}${target(e) ? `<div class="small">${esc(target(e))}</div>` : ""}</div>`);
     } else if (e.type === "control") {
       cards.push(`<div class="card"><div class="row"><span class="tag t-human">YOU</span><b>${esc(e.action)}</b><span class="time">${esc(e.t)}</span></div></div>`);
     } else if (e.type === "resolved" && !/^stale/.test(e.outcome || "")) {
-      cards.push(`<div class="card"><div class="row"><span class="tag t-pass">BUILDER</span><span>${esc(e.outcome)}</span><span class="time">${esc(e.t)}</span></div></div>`);
+      cards.push(`<div class="card"><div class="row"><span class="tag t-pass">BUILDER</span><span class="body" style="margin:0">${esc(e.outcome)}</span><span class="time">${esc(e.t)}</span></div></div>`);
     }
   }
   document.getElementById("log").innerHTML = cards.length ? cards.reverse().join("") : `<div class="empty">No steps yet.</div>`;
