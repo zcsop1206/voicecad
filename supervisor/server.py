@@ -135,7 +135,8 @@ def suggest_change(instruction: str, spoken: str, target_face: int | None = None
     change, it was almost certainly "mm": say the value back in mm when you confirm.
 
     instruction: the change in plain engineering terms, with units.
-    spoken: the person's words, verbatim, for the design log.
+    spoken: the person's ORIGINAL request, verbatim, for the design log (e.g. "thicken this to two
+      millimetres"), never their confirmation ("yes", "do it").
     target_face: SolidCraft face index the change applies to, if any.
     target_desc: short description of the target ("upright wall", "both mounting holes").
     screen_x, screen_y: centre of the person's mark on screen, in pixels, if known.
