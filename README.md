@@ -55,7 +55,7 @@ In VoiceOS: Settings → Integrations → Custom Integrations → Add. Name it `
 /bin/sh <path-to-repo>/tools/voiceos.sh
 ```
 
-That process is the supervisor (`suggest_change`, `comment`, `control`, `status`). For the Mac demo that edits the open SolidCraft desktop model from a VoiceOS release, see [DEMO.md](DEMO.md).
+That process is the supervisor (`suggest_change`, `comment`, `control`, `status`). For VoiceOS driving the open SolidCraft window through MCP, see [DEMO.md](DEMO.md).
 
 ## Honest notes
 
