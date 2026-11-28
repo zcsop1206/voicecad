@@ -76,3 +76,17 @@ Values: ESP32 HUZZAH32 Feather (Adafruit 3405, WROOM-32) 50.8x22.9 at origin; MA
 
 ![step 1](shots/step-1.png)
 
+**15:28:49 builder, done (bce742)**: Imported real vendor/library STEP models as separate PROVISIONAL components (no invented geometry): ESP32 = Adafruit HUZZAH32 Feather #3405 (ESP32-WROOM-32, original ESP32), source github.com/adafruit/Adafruit_CAD_Parts; MAX98357A = Adafruit #3006 (same repo); speaker 3W 4ohm = Adafruit #3351 enclosed speaker (same repo); 3 buttons = Adafruit #1119 12mm tactile B3F-40xx (same repo); prototype board = Adafruit Perma-Proto Half #1609 (same repo); C1 470uF = KiCad CP_Radial_D8.0mm_P3.50mm, C2 100nF = KiCad C_Disc_D5.0mm_W2.5mm_P5.00mm, headers = KiCad PinSocket 1x16 + 1x12 (Feather) + 1x7 (amp) (gitlab kicad-packages3D, generic footprint models, not a specific vendor part); mounting = SolidCraft std library ISO 4762 M2.5x10 + M2.5 hex nut (one of each shown, qty 4 intended). Caveats: ESP32 board's small reset button body came in as open surfaces (2 faces dropped by the reader); cap models are generic body sizes, real 470uF may differ (choose 8mm dia, 3.5mm pitch part to match); no fit or enclosure checks done. Not imported: USB cable/power supply (external, no model), speaker wires/JST leads, standoffs. Laid out on a grid, ESP32 at origin.
+
+### Step 2: Provisional assembly layout of Speaker components  (15:29:57)
+Intent: Arrange the imported parts into a coherent provisional assembly on the Perma-Proto board with USB accessible.  
+Values: Perma-Proto Half centred at origin (81.3x50.8, top Z1.57). HUZZAH32 in 1x16+1x12 sockets on its measured header rows (y1.27/y21.59), board at Z12.57 (8.5 socket + 2.5 male-header spacer, male headers not modeled), USB end at proto left edge X-40.64. MAX98357A on 1x7 socket at X14..31.8, same height. C1 470uF at (20,-10), C2 100nF at (30,-10). 3 tactile buttons at X-30/-15/0, Y-15 facing up. Speaker 3351 beside board at X-35..35, Y32..62 (6.6 mm gap). M2.5 screw/nut shown at X50 as loose hardware.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| fits printer | n/a (purchased parts); assembly ~82x88x20 mm | 220x220x250 | pass |
+| solid | ESP32 vendor reset-button body still open (from step 1) | closed bodies | **FAIL** |
+| interference | not run; socket pins pass through proto board by design; proto hole-grid alignment not verified | - | **FAIL** |
+
+![step 2](shots/step-2.png)
+
