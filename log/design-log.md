@@ -28,3 +28,20 @@ Values: X 0..60, Y 39.2..40 (thickness 0.8 mm), Z 4..44
 
 ![step 2](shots/step-2.png)
 
+**14:32:01 human, change request** (face 7 / selected broad face of upright wall, F2:-y on Bracket)  
+> "Second the swap by two centimeters, and don't ask me to confirm execution. Just do it."  
+Sent to builder as: Increase the selected upright wall thickness by 20 mm (2 centimeters), not to 20 mm. Target the currently selected broad planar upright face F2:-y on Bracket, index 7, normal (0,-1,0), centroid (30,39.2,24). This repeats the pending wall-thickening request, not an additional cumulative increase; inspect actual geometry and avoid applying twice. User previously confirmed this upright face and now explicitly requests execution without another confirmation.
+
+### Step 3: Upright thickened (change e6ea7a)  (14:32:21)
+Intent: Human asked to thicken the selected upright face (index 7, inner -Y face) by 20 mm to fix the min-wall failure.  
+Values: Upright Y 19.2..40 (thickness 0.8 -> 20.8 mm), X 0..60, Z 4..44; inner face moved from Y 39.2 to Y 19.2
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 4 | >= 1.2 | pass |
+| hole clearance | no holes yet | ISO 273 medium | pass |
+| fits printer | 60 x 40 x 44 | 220 x 220 x 250 | pass |
+| solid | 1 closed body, 59520 mm3 | 1 body | pass |
+
+![step 3](shots/step-3.png)
+
