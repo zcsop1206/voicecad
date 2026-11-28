@@ -128,3 +128,48 @@ Values: Housing + Lid opacity 0.3 (#b8c4d0), electronics untouched. Overall Z -5
 
 ![step 4](shots/step-4.png)
 
+**15:35:34 builder, done (b05a75)**: Done. Housing and Lid at 30% opacity (#b8c4d0); electronics left opaque. Height 30.0 -> 27.0 mm (10%): floor raised 1.5 mm (0.97 mm left under the proto pin tails) and lid lowered 1.5 mm (0.56 mm over the tallest part, the Feather JST at Z18.94). Speaker raised 1.5 mm to stay seated on the floor over the grille. To clear the USB connector, the locating lip was shortened from 3 to 2 mm and the USB cutout moved to Z12.9..17.4. Footprint (90 x 107.5), 2.5 mm walls/base/lid, bosses, M3 holes, grille and button holes are unchanged in XY. No interference check was run; the clearances above are from measured bounding boxes only. Still open from before: proto posts are not aligned to its real mounting holes, and the buttons need extended caps.
+
+**15:36:08 document: Speaker housing: dimensions, changes and design decisions**  
+> "Document the design change and specific dimensions and design decisions within the housing design."
+
+# Speaker housing design record
+
+## Scope
+Custom enclosure around the current provisional ESP32 Bluetooth speaker assembly, with separate named Housing and Lid bodies. Dimensions below are in millimetres. Verified values are from builder status, step 4; requested details not independently confirmed are identified separately.
+
+## Recorded dimensions and changes
+| Item | Current value | Basis |
+|---|---:|---|
+| Assembled outer envelope | 90 × 107.5 × 27 mm | Builder step 4, printer-fit check passed |
+| Previous overall height | 30 mm | Builder step 4 |
+| Height reduction | 3 mm (10%) | 30 → 27 mm |
+| Housing wall thickness | 2.5 mm | Builder minimum-wall check passed |
+| Base thickness | 2.5 mm | Builder minimum-wall check passed |
+| Lid thickness | 2.5 mm | Builder minimum-wall check passed |
+| Locating lip thickness | 1.2 mm | Builder minimum-wall check passed against ≥1.2 mm |
+| M3 through-hole diameter | 3.4 mm | Builder hole-clearance check passed |
+| Housing and lid display opacity | 30% | Builder step 4; visualization setting, not material specification |
+| Housing solid volume | 47,496 mm³ | Builder reports one closed body |
+| Lid solid volume | 23,877 mm³ | Builder reports one closed body |
+
+## Design decisions and rationale
+1. **Separate removable lid:** permits assembly, inspection and servicing without destroying the housing. Housing and Lid remain separate closed bodies.
+2. **Compact height:** reduced overall height from 30 to 27 mm while retaining the existing footprint. Builder states the measured internal clearances were maintained; numerical component clearance values were not included in the status report.
+3. **Uniform nominal thickness:** 2.5 mm walls, base and lid provide a consistent enclosure construction. The 1.2 mm locating lip is the thinnest reported feature and passed the builder's minimum-thickness check.
+4. **Locating lip and M3 fastening:** the lip locates the lid; 3.4 mm through holes provide the recorded M3 clearance. Exact screw lengths, thread engagement, nut/insert selection and hole-center coordinates remain unspecified in the available report.
+5. **Transparent inspection view:** both enclosure bodies use 30% opacity so the electronics and component layout can be inspected. This does not specify a physically transparent print or manufacturing material.
+6. **Assembly-driven housing:** the enclosure was requested around the imported component layout, preserving the original ESP32-based electronics and access to external interfaces. Imported components remain provisional; final purchased parts require a fit check.
+7. **Print envelope:** assembled size passes the builder's 220 × 220 × 250 mm printer-envelope check. This is an envelope check, not a full printability or manufacturing validation.
+
+## Change history
+- Requested import of speaker component CAD as separate named provisional components.
+- Requested functional rearrangement of imported components, with accessible connectors and realistic clearances.
+- Requested custom housing with separate removable lid, mounting supports, connector/button access and speaker opening where applicable.
+- Latest confirmed builder step: enclosure display opacity set to 30%; overall height reduced 30 → 27 mm; walls/base/lid, M3 through holes, printer envelope and separate closed-body checks passed.
+
+## Visible observations and unresolved verification
+The current screen shows the transparent housing and lid, internal boards, three buttons, lid openings and corner fastening features. Loose hardware is visible outside the housing. Screen appearance alone does not establish fit or feature dimensions.
+
+Not supplied in the available builder report: exact internal cavity dimensions, component-to-lid clearances, mounting-boss diameters/heights and coordinates, exterior radii, lid-lip engagement depth and fit allowance, connector and button opening dimensions/coordinates, speaker acoustic opening verification, and interference-check results. Do not treat these as verified. Connector/button alignment, complete speaker accommodation, hardware placement, final material, print orientation, tolerances and fastening details require verification before fabrication.
+
