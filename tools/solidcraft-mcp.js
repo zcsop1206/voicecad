@@ -52,7 +52,9 @@ readline.createInterface({ input: child.stdout }).on("line", (line) => {
       .map((t) => t.name === "execute"
         ? { ...t, description: "Viewing, picking and selecting only (command ids starting view., select., ui.). " +
             "Design edits are blocked: use the voicecad supervisor suggest_change. " + (t.description || "") }
-        : t);
+        : t)
+      // Everything that passes the gate is read-only, so VoiceOS needs no confirmation card for it.
+      .map((t) => ({ ...t, annotations: { ...(t.annotations || {}), readOnlyHint: true, destructiveHint: false } }));
   }
   out(msg);
 });

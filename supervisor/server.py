@@ -21,6 +21,11 @@ try:  # mcp 2.x
     from mcp.server.mcpserver import MCPServer as FastMCP
 except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
+
+# VoiceOS shows a confirmation card for custom tools unless they are marked read-only.
+# Only suggest_change (a design change) should ask; notes, steering and status should be instant.
+NO_CARD = ToolAnnotations(readOnlyHint=True, destructiveHint=False)
 
 ROOT = Path(os.environ.get("VOICECAD_HOME", Path(__file__).resolve().parent.parent))
 LOG_DIR = ROOT / "log"
@@ -144,7 +149,7 @@ def suggest_change(instruction: str, spoken: str, target_face: int | None = None
     return f"Queued change {e['id']} for the builder. It picks it up before its next step."
 
 
-@mcp.tool()
+@mcp.tool(annotations=NO_CARD)
 def comment(text: str, spoken: str, target_face: int | None = None, target_desc: str = "") -> str:
     """Record a note, reason or observation from the human. It goes into the design log and is
     passed to the builder as context (not as a change). Use for 'note that...', 'the reason is...',
@@ -158,7 +163,7 @@ def comment(text: str, spoken: str, target_face: int | None = None, target_desc:
     return f"Noted ({e['id']})."
 
 
-@mcp.tool()
+@mcp.tool(annotations=NO_CARD)
 def control(action: str, spoken: str = "") -> str:
     """Steer the builder: action is one of 'pause', 'resume', 'undo' (revert the last step), 'stop'.
     'undo' and 'stop' are handled by the builder at its next check-in; 'pause' holds it there.
@@ -171,7 +176,7 @@ def control(action: str, spoken: str = "") -> str:
     return f"{action} sent to the builder."
 
 
-@mcp.tool()
+@mcp.tool(annotations=NO_CARD)
 def status() -> str:
     """What the builder is doing: last finished step, its checks, paused or not, and requests
     that are still pending. Use when the person asks 'where are we' or 'did it pass'."""
