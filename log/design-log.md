@@ -130,3 +130,20 @@ Values: Housing outer 23 x 30.5 x 6.6 mm (Z -2..4.6), walls 2 mm, floor 2 mm, ca
 | fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
 | solid | Housing, Lid, ESP32: 3 closed bodies, interference count 0 | closed bodies, no overlap | pass |
 
+**15:02:04 builder, done (5a263d)**: Built housing + removable lid in the ESP32-WROOM-32 tab. Housing 23 x 30.5 x 6.6 mm, 2 mm walls and floor, cavity 19 x 26.5 x 4.6 mm (0.5 mm side clearance, 1.5 mm headroom). Lid: 2 mm plate + 1.2 mm thick, 1 mm deep lip, 0.1 mm per side friction fit, lip 0.5 mm above the module. Closed size 23 x 30.5 x 8.6 mm. Interference check: 0 overlaps, ESP32 model unchanged. Module rests flat on the plastic floor (insulating, no shorting). Antenna end (+Y) is covered only by plastic, no metal. Cylinder and L-bracket untouched. No cable opening yet: say if you want one.
+
+**15:02:21 human, change request** (face 3 / Lower front wall of Housing, negative Y face)  
+> "Make hole beneath the housing parts for the jumper wires to come out of the ESP32."  
+Sent to builder as: Add a through opening for ESP32 jumper wires in the lower portion of the marked front housing wall, Housing face F4:-y (index 3), near y=-12.255 mm. Use a practical rounded wire-exit slot sized to this small enclosure and available wall height, allowing jumper wires to exit into the exterior while keeping adequate base and wall material. Preserve the ESP32 module and separate removable lid unchanged. Verify the opening connects the cavity to the exterior and report its dimensions and location.
+
+### Step 5: Wire exit slot, front housing wall  (15:02:39)
+Intent: Rounded through-slot in the lower front wall (F4:-y) so ESP32 jumper wires can exit, as asked by voice.  
+Values: Stadium slot 12 mm wide x 3 mm tall (R1.5 ends), centred X 0, Z 0..3 (flush with cavity floor), through the 2 mm wall at Y -12.255..-10.255. Housing volume -68.1 mm3; front face area 151.8 -> 117.73 mm2. 1.6 mm of wall left above the slot, 2 mm floor kept, 5.5 mm wall each side.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 1.2 mm (lid lip); 1.6 mm wall above slot | >= 1.2 mm | pass |
+| hole clearance | no screw holes | ISO 273 medium | pass |
+| fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
+| solid | 3 closed bodies (Housing, Lid, ESP32) | closed bodies | pass |
+
