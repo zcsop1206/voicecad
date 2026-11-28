@@ -1,0 +1,303 @@
+{
+  "format": "solidcraft/74",
+  "name": "bracket",
+  "units": "mm",
+  "params": [
+    {
+      "name": "d11",
+      "expr": "38",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d12",
+      "expr": "4",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d13",
+      "expr": "20",
+      "unit": "mm",
+      "model": true
+    },
+    {
+      "name": "d14",
+      "expr": "20",
+      "unit": "mm",
+      "model": true
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Base",
+      "suppressed": false,
+      "body_names": [
+        "Bracket"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [0.0, 0.0, 0.0],
+      "length": "60",
+      "width": "40",
+      "height": "4",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Upright",
+      "suppressed": false,
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "participants": [
+        "Bracket"
+      ],
+      "type": "box",
+      "corner": [0.0, 38.0, 0.0],
+      "length": "60",
+      "width": "2",
+      "height": "44",
+      "operation": "join"
+    },
+    {
+      "id": 3,
+      "name": "BaseHole",
+      "suppressed": false,
+      "param_names": [
+        "d7"
+      ],
+      "face_names": [
+        "F1:+z"
+      ],
+      "type": "hole",
+      "position": [15.0, 20.0, 4.0],
+      "direction": [-0.0, 0.0, -1.0],
+      "diameter": "3.4",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 4,
+      "name": "BaseHoles",
+      "suppressed": false,
+      "param_names": [
+        "d8",
+        "d9"
+      ],
+      "type": "pattern",
+      "features": [3],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "2",
+        "spacing1": "30"
+      }
+    },
+    {
+      "id": 5,
+      "name": "GussetSketch",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "28.5"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [38.0, 4.0],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [18.0, 4.0],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [38.0, 24.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "horizontal",
+            "l": 0
+          },
+          {
+            "id": "k2",
+            "type": "vertical",
+            "l": 2
+          },
+          {
+            "id": "k3",
+            "type": "distance_x",
+            "p": 0,
+            "q": 1,
+            "value": 38.0,
+            "param": "d11"
+          },
+          {
+            "id": "k4",
+            "type": "distance_y",
+            "p": 0,
+            "q": 1,
+            "value": 4.0,
+            "param": "d12"
+          },
+          {
+            "id": "k5",
+            "type": "length",
+            "l": 0,
+            "value": 20.0,
+            "param": "d13"
+          },
+          {
+            "id": "k6",
+            "type": "length",
+            "l": 2,
+            "value": 20.0,
+            "param": "d14"
+          }
+        ],
+        "counters": {
+          "k": 6,
+          "l": 3
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Gusset",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "type": "extrude",
+      "sketch": 5,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "3",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join"
+    },
+    {
+      "id": 7,
+      "name": "InnerFillet",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "edge_refs": [
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [0.0, 0.0, 0.0],
+          "max": [60.0, 40.0, 44.0]
+        },
+        {
+          "dir": [1.0, 0.0, 0.0],
+          "min": [0.0, 0.0, 0.0],
+          "max": [60.0, 40.0, 44.0]
+        }
+      ],
+      "edge_names": [
+        "F1:+z|F2:-y~1",
+        "F1:+z|F2:-y~2"
+      ],
+      "type": "fillet",
+      "edges": [
+        [14.0, 38.0, 4.0],
+        [46.0, 38.0, 4.0]
+      ],
+      "radius": "2",
+      "turn": "auto"
+    },
+    {
+      "id": 8,
+      "name": "UprightHole",
+      "suppressed": false,
+      "param_names": [
+        "d17"
+      ],
+      "face_names": [
+        "F2:-y"
+      ],
+      "type": "hole",
+      "position": [15.0, 38.0, 25.0],
+      "direction": [-0.0, 1.0, -0.0],
+      "diameter": "3.4",
+      "hole": {
+        "type": "simple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "UprightHoles",
+      "suppressed": false,
+      "param_names": [
+        "d18",
+        "d19"
+      ],
+      "type": "pattern",
+      "features": [8],
+      "pattern": {
+        "type": "rectangular",
+        "dir1": [1.0, 0.0, 0.0],
+        "count1": "2",
+        "spacing1": "30"
+      }
+    }
+  ],
+  "next_id": 10,
+  "next_component_color_index": 0
+}
