@@ -37,9 +37,10 @@ VoiceOS (voice + on-screen marks) ──► supervisor MCP ◄── builder age
    `claude mcp add solidcraft -- "%LOCALAPPDATA%\Programs\SolidCraft\solidcraft-cli.exe" mcp`.
    From this folder run `claude "Read builder/BUILDER.md and build the part."` and approve the
    `supervisor` server when asked (`.mcp.json` registers it).
-4. VoiceOS: in Studio add two custom MCP servers by launch command:
-   - `python <path-to-repo>\supervisor\server.py`
-   - `%LOCALAPPDATA%\Programs\SolidCraft\solidcraft-cli.exe mcp` (use the full expanded path)
+4. VoiceOS: Studio only accepts `npx/uvx/bunx/pnpx/node/deno/docker` launch commands, so add the two
+   node launchers (use a path without spaces; on Windows `dir /x` gives the 8.3 short path):
+   - `node C:\path\to\voicecad\tools\voicecad-supervisor.js`
+   - `node C:\path\to\voicecad\tools\solidcraft-mcp.js`
 
 ## Honest notes
 
