@@ -173,3 +173,20 @@ The current screen shows the transparent housing and lid, internal boards, three
 
 Not supplied in the available builder report: exact internal cavity dimensions, component-to-lid clearances, mounting-boss diameters/heights and coordinates, exterior radii, lid-lip engagement depth and fit allowance, connector and button opening dimensions/coordinates, speaker acoustic opening verification, and interference-check results. Do not treat these as verified. Connector/button alignment, complete speaker accommodation, hardware placement, final material, print orientation, tolerances and fastening details require verification before fabrication.
 
+**15:36:50 human, change request** (Whole Speaker assembly, housing/lid fasteners and loose hardware visible outside front edge)  
+> "Clean up the CAD and add the screws within the CAD housing."  
+Sent to builder as: Clean up the current Speaker CAD assembly and install the fastening hardware inside/through the housing at its intended mounting locations. Inspect the existing loose screw and nut visible outside the front edge and actual housing/lid topology first. Place appropriately sized M3 screws concentrically in all intended lid fastening holes (recorded 3.4 mm clearance), with heads seated on the lid and shafts engaging the correct housing fastening features. Reuse existing hardware geometry when suitable, create necessary instances, and position matching nuts only where the design actually provides nut retention; do not assume printed clearance holes provide threads. Select screw lengths from measured lid/boss stack and safe engagement, avoiding electronics and protrusion through the base. If secure fastening requires missing nut traps or insert seats, add suitable features and report the fastening choice. Preserve separate removable lid and housing, 90 x 107.5 x 27 mm envelope, nominal 2.5 mm walls/base/lid, 1.2 mm lip, and 30% display opacity unless a necessary change is explicitly reported. Clean up stray/duplicate or unused provisional hardware, organize and name bodies/components clearly, and resolve repairable CAD warnings without deleting functional electronics or changing their geometry. Preserve component placement and connector/button access. Check screw alignment, collisions, lid fit and closed solids; report installed hardware quantities/specifications and any unresolved warnings or provisional fits. Execute these changes, not just a plan.
+
+### Step 5: Lid fasteners installed, insert seats, hardware cleanup  (15:38:05)
+Intent: Fasten the lid with real M3 hardware into proper boss features and remove stray provisional parts.  
+Values: Removed loose M2.5x10 screw + M2.5 nut (unused). Added 4 heat-set insert seats D4.0 x 6 deep in the D7 corner bosses (Z13.5..19.5, 1.5 mm boss wall), D2.5 tip clearance below. Installed 4x ISO 4762 M3x8 SHCS (one component, 4 occurrences, rigid joints): heads seated on the lid top Z22, through the D3.4 lid holes, tip at Z14 (5.5 mm engagement in a 5.7 mm M3 insert, 0.5 mm above the seat bottom, no base protrusion). Housing and Lid moved into their own components 'Housing' and 'Lid'; screw body renamed 'M3x8 SHCS'. Envelope 90 x 107.5 x 27, 2.5 walls, 1.2 lip and 30% opacity unchanged.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.5 walls/base/lid, lip 1.2, boss wall around insert 1.5 | >= 1.2 | pass |
+| hole clearance | M3 lid holes 3.4, screws concentric (bbox centred on 39,-29.5) | M3 3.4 | pass |
+| fits printer | 90 x 107.5 x 27 | 220x220x250 | pass |
+| solid | Housing, Lid and screws closed; no interference involving the Housing, Lid or screws (97 bodies checked); vendor ESP32 reset-button body still open | closed | pass |
+
+![step 5](shots/step-5.png)
+
