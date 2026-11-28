@@ -37,6 +37,31 @@ def events():
     return out
 
 
+SINCE = ROOT / "log" / ".since"   # panel hides VoiceOS conversation older than this (epoch seconds)
+
+
+def since() -> float:
+    try:
+        return float(SINCE.read_text().strip())
+    except (OSError, ValueError):
+        return 0.0
+
+
+def start_fresh() -> str:
+    """Archive the live log into log/runs/fresh-<time>/ and hide older conversation. Nothing is deleted."""
+    import shutil
+    import time
+    log = ROOT / "log"
+    dest = log / "runs" / ("fresh-" + datetime.now().strftime("%H%M%S"))
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("events.jsonl", "design-log.md", "shots"):
+        src = log / name
+        if src.exists():
+            shutil.move(str(src), str(dest / name))
+    SINCE.write_text(str(time.time()))
+    return str(dest.relative_to(ROOT))
+
+
 def turns():
     if not VOICEOS_DB.exists():
         return []
@@ -50,10 +75,13 @@ def turns():
     except sqlite3.Error:
         return []
     out = []
+    cutoff = since()
     for tid, user, reply, status, started, title in rows:
         try:
             ts = datetime.fromisoformat(started.replace("Z", "+00:00")).timestamp()
         except (AttributeError, ValueError):
+            continue
+        if ts < cutoff:
             continue
         out.append({"id": tid, "ts": ts, "t": datetime.fromtimestamp(ts).strftime("%H:%M:%S"),
                     "user": IMG.sub(" ", user or "").strip(), "reply": reply or "", "status": status,
@@ -82,6 +110,17 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         super().do_GET()
+
+    def do_POST(self):
+        if self.path == "/api/reset":
+            body = json.dumps({"archived_to": start_fresh()}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self.send_error(404)
 
 
 if __name__ == "__main__":

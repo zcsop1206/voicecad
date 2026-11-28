@@ -50,6 +50,7 @@
   <button class="back" id="back" hidden>← Back</button>
   <h1 id="home">voicecad</h1><span class="crumb" id="crumb"></span>
   <span class="live" id="live">connecting…</span>
+  <button class="back" id="fresh" title="Archive everything to log/runs/ and start an empty panel">Start fresh</button>
 </header>
 <main id="view"></main>
 <script>
@@ -173,6 +174,12 @@ function go(h) { location.hash = h; }
 $("home").onclick = () => go("#/");
 $("back").onclick = () => { const h = location.hash; go(h.startsWith("#/project/") ? "#/projects" : "#/"); };
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+$("fresh").onclick = async () => {
+  $("fresh").disabled = true; $("fresh").textContent = "Archiving…";
+  try { await fetch("/api/reset", { method: "POST" }); } finally {
+    sig = ""; go("#/"); await tick(); $("fresh").textContent = "Start fresh"; $("fresh").disabled = false;
+  }
+};
 
 async function tick() {
   try {

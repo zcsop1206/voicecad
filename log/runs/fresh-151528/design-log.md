@@ -164,3 +164,21 @@ Values: Front-wall slot features deleted (Housing back to 2313.8 mm3, wall whole
 | fits printer | 23 x 30.5 x 8.6 mm | 220 x 220 x 250 mm | pass |
 | solid | 3 closed bodies (Housing, Lid, ESP32) | closed bodies | pass |
 
+**15:03:30 builder, done (cf1261)**: Front-wall slot removed: the wall is solid again (Housing back to 2313.8 mm3). New 12 x 3 mm rounded slot through the 2 mm floor (F4:-z), centred X 0, Y -8.5, under the ESP32's contact end, so wires go straight down. Removed 68.1 mm3 = 2 mm x slot area, so it opens fully into the cavity. 2.25 mm of floor left to the front edge. ESP32 and lid untouched; all checks pass.
+
+**15:03:54 document: ESP32 housing underside wire-exit correction**  
+> "Can you document the most recent change?"
+
+## Most recent change: relocate jumper-wire exit to underside
+
+The wire-exit slot was moved from the front wall to the underside of the ESP32 housing, as requested.
+
+- Removed the previous front-wall slot and restored the front wall to solid material.
+- Added a **12 mm × 3 mm rounded slot** through the **2 mm thick base**, opening fully into the cavity.
+- Location: underside face **F4:-z**, centered at **X = 0 mm, Y = -8.5 mm**, beneath the ESP32 contact end so wires exit downward.
+- Remaining floor material to the front edge: **2.25 mm**.
+- ESP32 model and removable lid remained unchanged.
+
+### Verification
+Builder reported 68.1 mm³ removed, matching the 2 mm floor thickness multiplied by slot area, confirming a through opening. All builder checks passed.
+
