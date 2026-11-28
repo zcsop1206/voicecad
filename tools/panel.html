@@ -72,7 +72,14 @@ function md(text) {
       html += "<table>" + body.map((r, k) => "<tr>" + cells(r).map((c) => k === 0 ? `<th>${inline(c)}</th>` : `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</table>";
     } else {
       const l = lines[i];
-      if (/^#{1,6}\s/.test(l)) html += `<p><b>${inline(l.replace(/^#+\s*/, ""))}</b></p>`;
+      const img = l.match(/!\[([^\]]*)\]\(([^)]+)\)/);
+      if (img) {
+        let src = img[2];
+        if (/^file:\/\/\//i.test(src)) src = "/img?p=" + encodeURIComponent(decodeURIComponent(src.replace(/^file:\/\/\//i, "")));
+        else if (/^[A-Za-z]:[\\/]/.test(src)) src = "/img?p=" + encodeURIComponent(src);
+        html += `<figure style="margin:8px 0"><img src="${esc(src)}" alt="${esc(img[1])}"><figcaption class="small">${esc(img[1])}</figcaption></figure>`;
+      }
+      else if (/^#{1,6}\s/.test(l)) html += `<p><b>${inline(l.replace(/^#+\s*/, ""))}</b></p>`;
       else if (/^\s*[-*]\s/.test(l)) html += `<p>• ${inline(l.replace(/^\s*[-*]\s/, ""))}</p>`;
       else if (l.trim()) html += `<p>${inline(l)}</p>`;
       i++;

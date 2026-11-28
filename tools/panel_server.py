@@ -108,6 +108,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] in ("/", "/index.html"):
             self.path = "/tools/panel.html"
+        if self.path.startswith("/img?"):
+            self.serve_image()
+            return
         if self.path.startswith("/api/data"):
             body = json.dumps({"events": events(), "turns": turns(),
                                "default_project": DEFAULT_PROJECT}).encode()
@@ -119,6 +122,26 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         super().do_GET()
+
+    def serve_image(self):
+        """Serve a local screenshot the builder saved (file:/// links in documents). PNG/JPG only,
+        and only from SolidCraft's own folders, the temp folders it renders into, or this repo."""
+        from urllib.parse import parse_qs, urlparse
+        raw = parse_qs(urlparse(self.path).query).get("p", [""])[0]
+        p = Path(raw).resolve()
+        local = Path(os.environ.get("LOCALAPPDATA", ""))
+        allowed = [local / "SolidCraft", Path(os.environ.get("TEMP", str(local / "Temp"))), ROOT]
+        ok = p.suffix.lower() in (".png", ".jpg", ".jpeg") and p.is_file() and any(
+            str(p).lower().startswith(str(a.resolve()).lower()) for a in allowed if str(a))
+        if not ok:
+            self.send_error(404)
+            return
+        data = p.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "image/png" if p.suffix.lower() == ".png" else "image/jpeg")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
 
     def do_POST(self):
         if self.path == "/api/reset":
