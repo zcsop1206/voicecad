@@ -90,3 +90,22 @@ Values: Perma-Proto Half centred at origin (81.3x50.8, top Z1.57). HUZZAH32 in 1
 
 ![step 2](shots/step-2.png)
 
+**15:29:57 builder, done (9da37c)**: Rearranged into a PROVISIONAL layout (inspected identities: the large gray part is the Adafruit 3351 enclosed 3W 4ohm speaker, 70x30x19.7). Perma-Proto Half at origin; HUZZAH32 ESP32 seated over 1x16 and 1x12 sockets aligned to its measured header holes, USB at the board's left edge for access; MAX98357A on a 1x7 socket to its right; C1 470uF and C2 100nF near the amp power; 3 buttons along the front edge facing up; speaker beside the board's back edge with a 6.6 mm gap; M2.5 screw/nut left loose. Remaining constraints: socket positions are not snapped to the proto board's 2.54 hole grid; the male headers on the ESP32/amp are not modeled (2.5 mm spacer assumed); amp speaker terminal and wiring are not modeled; the proto board's mounting holes, the enclosure and any standoffs are not defined; no interference check was run; the 12 mm buttons need a front panel to be reachable. Not production ready.
+
+**15:30:54 human, change request** (Entire current Speaker assembly, new custom housing and removable lid)  
+> "Create a custom housing for the given models right now. Make sure to have a lid."  
+Sent to builder as: Create a custom housing with a separate removable lid around the current Speaker Bluetooth assembly in the active SolidCraft document. Inspect and measure all actual models and their current positions first, including identifying the large gray component rather than assuming what it is. Preserve the components and accommodate the entire functional assembly with realistic clearance. Design a practical 3D-printable enclosure: nominal 2.5 mm walls and base, rounded exterior edges, component mounting bosses/standoffs aligned with actual mounting features, a locating lip and screw-fastened removable lid with sensible corner bosses. Provide accessible cutouts for the actual ESP32 USB connector and other required external connectors, openings/access for the three buttons without blocking travel, and an acoustic grille aligned with the actual speaker's sound-emitting face if a speaker model is present. Avoid component interference and do not drill through electronics. Size from measured component envelopes, not guessed dimensions. Keep the lid a separate named body/component, housing a separate named body/component, with the assembled fit visible and internals preserved. If current assembly placement is still being processed, finish that layout first and then build the enclosure around its resulting positions. Use provisional mounting details only where necessary and report them, missing speaker geometry, any unverified fit, and the achieved enclosure dimensions. Execute the housing creation now, not just a plan.
+
+### Step 3: Housing + separate screw-on Lid around Speaker assembly  (15:33:42)
+Intent: Printable enclosure sized from measured component envelopes, with USB access, button access, speaker grille and screw-fastened lid.  
+Values: Housing body: outer 90 x 107.5 x 27.5 (Z-6.5..21), 2.5 walls/base, R5 vertical + R2 bottom rounds; 4 corner bosses D7 with D2.5x10 M3 pilots; 4 D5 proto rest posts (Z-4..-0.1); USB cutout 12x5.5 in -X wall at the Feather USB (Y5.5..17.5, Z12.4..17.9); speaker grille 6x6 D2 holes @3.4 under the speaker's downward sound face (centre -3.5,47); 4 D3.4 speaker flange screw holes at (+-32,35/59). Lid body: 2.5 plate Z21..23.5, R5+R2 rounds, 1.2 x 3 locating lip with 0.2 mm clearance, boss reliefs, 4 D3.4 M3 clearance holes, 3 D10 button access holes. Speaker moved down 4 mm to sit on the floor. Total 90 x 107.5 x 30.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| min wall | 2.5 walls/base, lip 1.2 | >= 1.2 | pass |
+| hole clearance | lid and speaker through holes 3.4 (M3) | M3 3.4 | pass |
+| fits printer | 90 x 107.5 x 27.5 housing, 90 x 107.5 x 5.5 lid | 220x220x250 | pass |
+| solid | Housing 1 closed body 50885 mm3; Lid 1 closed body 24253 mm3 | one closed body each | pass |
+
+![step 3](shots/step-3.png)
+
