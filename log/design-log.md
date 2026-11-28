@@ -1,0 +1,78 @@
+# Design log
+
+Written as the part is built: what the AI did, what was checked, what the human said.
+
+## Project: Speaker
+
+**15:25:18 research: Speaker: Bluetooth ESP32 BOM**  
+> "Let's go into the Research tab and list out the POM also in the Research and Documentation tab. We'll have the Bluetooth one."
+
+Selected configuration: Bluetooth audio receiver from a phone, mono speaker, USB powered. Use an original ESP32 development board (ESP32-WROOM-32 or ESP32-WROVER based), not ESP32-S3, for conventional Bluetooth Classic A2DP audio. This corrects the earlier S3 recommendation for this Bluetooth variant. Bluetooth is built into the ESP32; no separate receiver module is required. Audio path: phone -> Bluetooth A2DP -> ESP32 -> I2S MAX98357A -> speaker. Sources support original ESP32 A2DP reception and direct MAX98357A speaker amplification. Exact board pinout, firmware build, component prices, and achieved output power have not been verified. BOM and proposed power/filtering components are recorded in Documents. microSD is optional, not required for Bluetooth streaming.
+
+- https://docs.espressif.com/projects/esp-adf/en/latest/solution-center/bluetooth-audio.html
+- https://rbouteiller.github.io/airplay-esp32/boards/
+- https://rbouteiller.github.io/airplay-esp32/features/bluetooth/
+- https://rbouteiller.github.io/airplay-esp32/boards/loud-esp32/
+
+**15:25:18 document: Speaker BOM: Bluetooth ESP32**  
+> "Let's go into the Research tab and list out the POM also in the Research and Documentation tab. We'll have the Bluetooth one."
+
+# Speaker: Bluetooth music player BOM
+
+Configuration: phone streams Bluetooth audio to an original ESP32, I2S amplifier and one speaker. USB-powered prototype. Bluetooth receiver, not a Bluetooth transmitter to headphones.
+
+| Part | Qty | Specification / purpose |
+|---|---:|---|
+| Original ESP32 development board | 1 | ESP32-WROOM-32 or ESP32-WROVER based, with USB programming and regulator. Must support Bluetooth Classic A2DP. Do not substitute ESP32-S3 for this configuration. |
+| MAX98357A I2S amplifier breakout | 1 | Mono digital input speaker amplifier, compatible with 3.3 V logic |
+| Speaker | 1 | 4 ohm, 3 W nominal; actual output depends on supply and distortion |
+| USB supply | 1 | Regulated 5 V, 2 A suggested |
+| USB data cable | 1 | Match development board connector |
+| Momentary buttons | 3 | Play/pause, volume up, volume down; remote playback commands require AVRCP firmware support |
+| Bulk capacitor | 1 | 470 microfarad, at least 10 V, proposed local amplifier supply filtering |
+| Ceramic capacitor | 1 | 100 nF, proposed local supply bypassing; check breakout's existing bypassing |
+| Prototyping board | 1 | Breadboard for prototype or perfboard for final assembly |
+| Wires and headers | 1 set | Power, I2S and control connections |
+| Speaker connector | 1 | Two-pin connector suitable for speaker wiring |
+| Enclosure and mounting hardware | 1 set | Size after actual board and speaker selection |
+
+## Optional
+- Two additional buttons for next/previous, with AVRCP firmware support.
+- microSD breakout compatible with 3.3 V logic and an 8-32 GB FAT32 card for standalone playback; not required for Bluetooth.
+- A second MAX98357A and speaker for stereo, with left/right channel configuration.
+- Protected single-cell Li-ion battery and compatible charger, power-path and boost solution if portable operation is wanted. Battery sizing and circuit selection remain open.
+
+## Compatibility and safety
+- Bluetooth is built in; no separate Bluetooth module is needed.
+- Use original ESP32 A2DP sink firmware with I2S output. Firmware and GPIO allocation remain to be selected and tested.
+- Connect speaker only between amplifier speaker output terminals, never from an output terminal to ground. Not a headphone output.
+- Common signal ground is required between development board and amplifier; follow the chosen board's documented power input. Do not feed 5 V into the ESP32's 3.3 V pin.
+- This supersedes the earlier ESP32-S3 recommendation for the Bluetooth Classic version.
+- No vendor prices, exact module dimensions, firmware build, or output-power measurements have been verified.
+
+## Sources
+https://docs.espressif.com/projects/esp-adf/en/latest/solution-center/bluetooth-audio.html
+https://rbouteiller.github.io/airplay-esp32/boards/
+https://rbouteiller.github.io/airplay-esp32/features/bluetooth/
+https://rbouteiller.github.io/airplay-esp32/boards/loud-esp32/
+
+**15:26:00 human, change request** (Active SolidCraft document, Speaker Bluetooth BOM components)  
+> "Import all the models needed for the speaker into this document. Import the CAD models."  
+Sent to builder as: Import the CAD component models for the Speaker project's Bluetooth ESP32 BOM into the currently active SolidCraft document, preserving existing geometry. Source usable actual component CAD files where available, preferably STEP, and import as separate named components laid out for inspection. Required hardware: original ESP32 development board (ESP32-WROOM-32 based, NOT ESP32-S3), MAX98357A amplifier breakout, 4 ohm 3 W speaker, 3 momentary buttons, 470 uF capacitor, 100 nF capacitor, prototype board, headers/connectors and mounting hardware as appropriate. USB cable/power supply may be external reference components; do not add optional battery, microSD or stereo components. Exact vendors were not selected, so choose clearly identified representative models compatible with the BOM, label them as provisional and report part identities, sources and any missing models. Do not silently replace unavailable imported CAD with invented geometry or claim fit verified. Report precisely what was actually imported and what remains unavailable.
+
+**15:28:25 human, change request** (Entire imported Speaker assembly in the active document)  
+> "Rearrange the model so that everything is in the correct place."  
+Sent to builder as: Rearrange the imported Speaker Bluetooth music player components in the active SolidCraft document into a sensible assembly, rather than their currently overlapping import positions. Inspect actual component identities and geometry first. Place the original ESP32 board and MAX98357A amplifier on/relative to the prototyping board with accessible USB and connectors; place speaker, buttons, capacitors, connectors and enclosure parts in appropriate functional positions according to the actual imported parts. Preserve component geometry, allow realistic clearances, avoid interferences, and orient mounting features consistently. Do not assume the large gray component's identity without inspection. If parts are provisional or enclosure dimensions are not defined, create a coherent provisional layout and report remaining fit or mounting constraints rather than claiming a production-ready assembly. Move all applicable components, preserving the existing document.
+
+### Step 1: Import Speaker BOM component CAD (12 STEP inserts + 2 std-library fasteners)  (15:28:44)
+Intent: Bring the Bluetooth ESP32 speaker BOM parts into the open design as separate named, PROVISIONAL components laid out for inspection.  
+Values: ESP32 HUZZAH32 Feather (Adafruit 3405, WROOM-32) 50.8x22.9 at origin; MAX98357A (Adafruit 3006) 17.8x19.1 at X70; Speaker 3W 4ohm (Adafruit 3351) 70x30x19.7 at X100; Perma-Proto Half (Adafruit 1609) 81.3x50.8 at (40.6,55); 3x 12mm tactile B3F-40xx (Adafruit 1119) at X100/120/140 Y45; C1 470uF radial D8 P3.5 and C2 100nF disc D5 P5 (KiCad models) at X160/175 Y45; pin sockets 1x16, 1x12, 1x7 (KiCad) at Y100; M2.5x10 SHCS + M2.5 nut (SolidCraft std library, qty 4 each). No fit verified.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| fits printer | n/a (purchased parts, layout ~182x107x20 mm) | 220x220x250 | pass |
+| solid | 93 bodies; ESP32 'BTN_KMR2' body imported open (surfaces) from vendor STEP | closed bodies | **FAIL** |
+| min wall / hole clearance | n/a for purchased components | - | pass |
+
+![step 1](shots/step-1.png)
+
