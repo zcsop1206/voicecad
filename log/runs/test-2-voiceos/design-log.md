@@ -45,3 +45,5 @@ Values: Upright Y 19.2..40 (thickness 0.8 -> 20.8 mm), X 0..60, Z 4..44; inner f
 
 ![step 3](shots/step-3.png)
 
+**14:32:21 builder, done (e6ea7a)**: Applied once: upright thickened by 20 mm on face 7, now 20.8 mm (Y 19.2..40). Min wall passes (4.0 mm base is now thinnest). Heads-up: the spec's base holes at Y=20 now sit under the upright, and the gusset's inner corner moved to Y 19.2. Tell me if you want 2 mm instead, or the base holes moved.
+
